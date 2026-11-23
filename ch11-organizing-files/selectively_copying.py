@@ -20,4 +20,5 @@ for folder_name, subfolders, filenames in os.walk(h / specified_folder_tree):
         is_jpg = src.is_file() and src.suffix.lower() in {".jpg", ".jpeg"}
         if is_jpg:
             print(p, filename)
+            # Uncomment the line below for duplicative actions
             #shutil.copy(src, d / f"{p_stem}_duplicate{p_suffix}")

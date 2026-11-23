@@ -18,4 +18,5 @@ for folder_name, subfolders, filenames in os.walk(h / specified_folder_tree):
         is_large_file = os.path.getsize(p / filename) > large_file_size
         if is_large_file:
             print(f"Deleting {p}/{filename}" )
+            # Uncomment the line below for irreversible, destructive actions
             #os.unlink(p/filename)
