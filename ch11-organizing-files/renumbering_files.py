@@ -5,7 +5,7 @@ import re
 import sys
 from pathlib import Path
 
-folder = Path(input("Enter a folder to check for numbering gaps: ")).expanduser()
+folder = Path(input("Enter a folder to check for any numbering gaps: ")).expanduser()
 prefix = input("Enter the filename prefix: ")
 
 if not folder.is_dir():
@@ -14,18 +14,6 @@ if not folder.is_dir():
 pattern = re.compile(re.escape(prefix) + r"(\d+)(\.\w+)")
 
 for path in folder.iterdir():
-    match = pattern.fullmatch(path.name) # whole name must fit
+    match = pattern.fullmatch(path.name)
     if path.is_file() and match:
         print(path.name, match.groups())
-
-
-# regex for wordNUMBERS
-# walk through the folder
-# how do i do a comparison between 001 and 002? like a basic count to check against?
-# then file for this type gets saved as the new file so how does this look in a loop
-
-# walk the folder
-# for file_name in file_names
-# mv file to the corrected number and move on; so how does it work once vs multiple times if it gets inevitably corrected
-# retain the same print function before introducing anything on an os or shutil level
-# man this addles my brain a bit
