@@ -9,16 +9,18 @@
 # MM-DD-YYYY needs to become DD-MM-YYYY; simply swap the two values; can we store as smaller parts of a re group
 # use capture group so that [0]-[1]-[2] becomes [1]-[0]-[2], which becomes the name of the new file that is written using the shutil.move() function
 
+import os
 import shutil
 import re
 from pathlib import Path
 
 # Set regular expression for American date format
-regex_american_date_format_pattern = re.compile(r"(?P<prefix>\D+)(?P<month>\w+)\-(?P<day>\w+)\-(?P<year>\w+)\.(?P<extension>\w+)")
+regex_american_date_format_pattern = re.compile(r"(?P<prefix>.*?)(?P<month>\d{2})-(?P<day>\d{2})-(?P<year>\d{4})\.(?P<extension>.+)"
 
 # Set current working directory
-current_working_directory = pathlib.Path.cwd()
+current_working_directory = Path.cwd()
 
+# Walk current working directory and rename any files that match the provided regex
 for folder_name, subfolders, filenames in os.walk(current_working_directory):
     for filename in filenames:
         p = Path(folder_name)
