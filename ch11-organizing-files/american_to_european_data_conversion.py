@@ -14,11 +14,20 @@
 # use capture group so that [0]-[1]-[2] becomes [1]-[0]-[2], which becomes the name of the new file that is written using the shutil.move() function
 
 
+import os
+import shutil
+import re
+from pathlib import Path
+# regex 1. PREFIX 2. MONTH 3. DAY 4. YEAR  stem
+regex_american_date_format = re.compile(r"(?P<prefix>\D+)(?P<month>\w+)\-(?P<day>\w+)\-(?P<year>\w+)\.(?P<extension>\w+)")
+
 current_working_directory = pathlib.Path.cwd()
 
 for folder_name, subfolders, filenames in os.walk(current_working_directory):
     for filename in filenames:
         p = Path(folder_name)
-        is_american_date_format =
+        f = Path(filenames)
+        is_american_date_format = # re.search(pattern, filename) whatever makes the regex true # also break apart filesystem naming here so it gets reassembled properly?
         if is_american_date_format:
-            print(f"Deleting {p}/{filename}" )
+            print(f"Renaming {p}/{filename} to be {new_filename}" )
+            #shutil.move()
