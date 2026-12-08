@@ -6,28 +6,24 @@
 
 #  3.  When a filename is found, renames the file with the month and day swapped to make it European-style. Use the shutil.move() function to do the renaming.
 
-# check current working directory then walk folderso
-# regex for american
-# regex for european?
-
 # MM-DD-YYYY needs to become DD-MM-YYYY; simply swap the two values; can we store as smaller parts of a re group
 # use capture group so that [0]-[1]-[2] becomes [1]-[0]-[2], which becomes the name of the new file that is written using the shutil.move() function
 
-
-import os
 import shutil
 import re
 from pathlib import Path
-# regex 1. PREFIX 2. MONTH 3. DAY 4. YEAR  stem
-regex_american_date_format = re.compile(r"(?P<prefix>\D+)(?P<month>\w+)\-(?P<day>\w+)\-(?P<year>\w+)\.(?P<extension>\w+)")
 
+# Set regular expression for American date format
+regex_american_date_format_pattern = re.compile(r"(?P<prefix>\D+)(?P<month>\w+)\-(?P<day>\w+)\-(?P<year>\w+)\.(?P<extension>\w+)")
+
+# Set current working directory
 current_working_directory = pathlib.Path.cwd()
 
 for folder_name, subfolders, filenames in os.walk(current_working_directory):
     for filename in filenames:
         p = Path(folder_name)
-        f = Path(filenames)
-        is_american_date_format = # re.search(pattern, filename) whatever makes the regex true # also break apart filesystem naming here so it gets reassembled properly?
+        is_american_date_format = re.search(regex_american_date_format_pattern, filename)
         if is_american_date_format:
-            print(f"Renaming {p}/{filename} to be {new_filename}" )
-            #shutil.move()
+            new_filename = is_american_date_format.expand(r"\g<prefix>\g<day>-\g<month>-\g<year>.\g<extension>")
+            print(f"Renaming {p}/{filename} to be {p}/{new_filename}" )
+            shutil.move(p / filename, p / new_filename)
